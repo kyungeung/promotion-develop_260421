@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>머스트잇 기획전 심화 제안</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;font-size:14px;background:#f6f5f3;color:#1a1a1a;padding:32px 20px}
+
+.page-title{font-size:22px;font-weight:700;margin-bottom:6px}
+.page-sub{font-size:13px;color:#888;margin-bottom:32px;line-height:1.7}
+
+/* 탭 */
+.top-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.top-tab{padding:9px 22px;border-radius:22px;font-size:13px;font-weight:600;border:1.5px solid #ddd;cursor:pointer;background:#fff;color:#888;transition:all .15s}
+.top-tab.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+
+.page{display:none}
+.page.on{display:block}
+
+/* 기획 논리 헤더 */
+.logic-box{background:#fff;border-radius:14px;border:1.5px solid #e8e8e6;padding:22px 24px;margin-bottom:28px}
+.logic-kv{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.35}
+.logic-why{font-size:13px;color:#555;line-height:1.75;margin-bottom:16px}
+.logic-assets{display:flex;flex-wrap:wrap;gap:8px}
+.asset-chip{font-size:11px;font-weight:600;padding:4px 12px;border-radius:12px;border:1.5px solid}
+
+/* 섹션 구분 */
+.section-title{font-size:11px;font-weight:700;letter-spacing:.1em;color:#aaa;margin-bottom:14px;margin-top:32px;text-transform:uppercase}
+
+/* 비교 그리드 */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:680px){.compare{grid-template-columns:1fr}}
+
+/* 컬럼 헤더 */
+.col-label{font-size:11px;font-weight:700;letter-spacing:.07em;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:14px}
+.lbl-before{background:#eee;color:#666}
+.lbl-s{background:#d4f0e8;color:#0a5940}
+.lbl-p{background:#fde8c4;color:#7a3d00}
+.lbl-g{background:#fce4ee;color:#8c1d40}
+
+/* 폰 목업 */
+.phone{border-radius:20px;border:2px solid #d8d8d6;overflow:hidden;background:#fafaf8}
+.phone-bar{height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #eee}
+.dot{width:7px;height:7px;border-radius:50%;background:#e0e0e0;margin-right:5px}
+.url-text{font-size:10px;color:#bbb;flex:1;text-align:center}
+
+/* 히어로 */
+.hero{padding:24px 16px 20px;text-align:center}
+.htag{font-size:9px;font-weight:700;letter-spacing:.12em;padding:3px 11px;border-radius:12px;display:inline-block;margin-bottom:10px}
+.htitle{font-size:19px;font-weight:800;line-height:1.3;margin-bottom:6px}
+.hsub{font-size:11px;color:#666;margin-bottom:14px;line-height:1.6}
+.hcta{display:inline-block;font-size:12px;font-weight:700;padding:8px 20px;border-radius:22px;border:2px solid #1a1a1a;color:#1a1a1a;cursor:pointer}
+
+/* 구좌 공통 */
+.slot{padding:14px 16px;border-top:1px solid #ebebeb}
+.slot.hl{background:#f9f7f4}
+.slot-meta{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.slot-num{font-size:9px;font-weight:700;color:#bbb;letter-spacing:.06em}
+.badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px}
+.b-core{background:#1a1a1a;color:#fff}
+.b-new{background:#d4f0e8;color:#0a5940}
+.b-move{background:#dde8fb;color:#1a4a9e}
+.b-data{background:#fde8c4;color:#7a3d00}
+.b-infra{background:#f2e0fb;color:#5a0a8c}
+.b-md{background:#fce4ee;color:#8c1d40}
+
+.slot-title{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.slot-desc{font-size:11px;color:#777;line-height:1.6;margin-bottom:8px}
+.slot-muted{font-size:10px;color:#bbb;font-style:italic}
+
+/* UI 부품 */
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:10px;padding:3px 10px;border-radius:12px;border:1px solid #e0e0e0;color:#777;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.mini-card{background:#fff;border-radius:8px;border:1px solid #eee;padding:9px 10px}
+.mc-title{font-size:11px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
+.mc-sub{font-size:9px;color:#aaa;line-height:1.4}
+.mc-pill{font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px;display:inline-block;margin-top:4px}
+
+.items-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.item{background:#fff;border-radius:8px;border:1px solid #eee;padding:8px;text-align:center}
+.thumb{height:38px;background:#f0f0ee;border-radius:5px;margin-bottom:5px}
+.iname{font-size:9px;color:#999;margin-bottom:2px}
+.iprice{font-size:10px;font-weight:700;color:#1a1a1a}
+
+.bar-row{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#fff;border-radius:7px;border:1px solid #eee}
+.br-left{font-size:10px;font-weight:700;color:#1a1a1a}
+.br-right{font-size:9px;color:#aaa}
+
+.occ-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.occ{font-size:10px;padding:4px 11px;border-radius:12px;border:1px solid #ddd;color:#888;background:#fff;cursor:pointer}
+.occ.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+
+.gtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.gtab{font-size:9px;font-weight:600;padding:7px 4px;border-radius:8px;border:1px solid #eee;color:#888;text-align:center;background:#fff;line-height:1.4}
+.gtab.on{border-color:#d4537e;color:#8c1d40;background:#fce4ee}
+
+.signal-box{background:#fff;border-radius:7px;border:1px solid #eee;padding:8px 10px;margin-top:8px;font-size:10px;color:#777;line-height:1.6}
+.signal-box strong{color:#1a1a1a;font-size:11px}
+
+/* 인사이트 */
+.insight{background:#fff;border-radius:14px;border:1.5px solid #e8e8e6;padding:18px 22px;margin-top:24px}
+.insight-head{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:12px}
+.irow{font-size:12px;color:#555;line-height:1.7;padding:6px 0 6px 14px;border-left:3px solid #e8e8e6;margin-bottom:6px}
+.irow:last-child{margin-bottom:0}
+.irow b{color:#1a1a1a}
+
+/* 머스트잇 자산 범례 */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#555}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+</style>
+</head>
+<body>
+
+<div class="page-title">머스트잇 기획전 — 우리만의 기획 논리</div>
+<p class="page-sub">
+  일반적인 이커머스가 할 수 없는 것, 머스트잇만이 가진 자산을 기획 구조에 직접 연결합니다.<br>
+  셀러 마켓플레이스 구조 · MD 큐레이션 신뢰 · 찜·행동 데이터 · 오구오출 배송 인프라 · 럭셔리 전문성
+</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#1a1a1a"></div>핵심 기획 논리</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#0a5940"></div>신설 구좌</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1a4a9e"></div>구조 재배치</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7a3d00"></div>데이터 연동</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#5a0a8c"></div>인프라 활용</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8c1d40"></div>MD 신뢰</div>
+</div>
+
+<div class="top-tabs">
+  <div class="top-tab on" onclick="show('spring',this)">스프링 스타일 리프레시</div>
+  <div class="top-tab" onclick="show('picnic',this)">피크닉 아웃핏 세일</div>
+  <div class="top-tab" onclick="show('gift',this)">5월 GIFT DAYS</div>
+</div>
+
+<!-- ========== SPRING ========== -->
+<div id="spring" class="page on">
+
+<div class="logic-box">
+  <div class="logic-kv">
+    "봄이 됐는데 뭘 사야 할지 모르겠다"<br>
+    → 머스트잇은 고객의 취향 데이터와 MD 안목으로 답을 줄 수 있는 플랫폼이다
+  </div>
+  <div class="logic-why">
+    일반 이커머스의 봄 기획은 "신상 입고 + 할인" 구조에서 벗어나지 못합니다.<br>
+    머스트잇은 다릅니다. 찜 데이터, 열람 히스토리, 셀러 단위 재고 흐름, MD가 직접 쌓은 브랜드 안목 —
+    이 자산들을 조합하면 <b>"지금 이 고객에게 맞는 봄 스타일"</b>을 실제로 제안할 수 있습니다.<br>
+    기획의 핵심은 <b>취향 진단 → 개인화 발견 → 가볍게 시작 → 깊은 탐색</b> 흐름입니다.
+  </div>
+  <div class="logic-assets">
+    <span class="asset-chip" style="background:#f2f9f6;color:#0a5940;border-color:#9fe1cb">찜·열람 행동 데이터</span>
+    <span class="asset-chip" style="background:#faf4fe;color:#5a0a8c;border-color:#d9a8f5">MD 큐레이션 안목</span>
+    <span class="asset-chip" style="background:#f0f4ff;color:#1a4a9e;border-color:#a8bef5">셀러별 재고 흐름</span>
+    <span class="asset-chip" style="background:#fef8f0;color:#7a3d00;border-color:#fac775">취향 무드 태깅</span>
+  </div>
+</div>
+
+<div class="section-title">기존안 vs 제안안 — 구좌 비교</div>
+<div class="compare">
+
+  <!-- 기존 -->
+  <div>
+    <span class="col-label lbl-before">기존안 — 아이템 나열</span>
+    <div class="phone">
+      <div class="phone-bar"><div class="dot"></div><div class="dot"></div><span class="url-text">mustit.co.kr</span></div>
+      <div class="hero" style="background:#f0ede8">
+        <div class="htag" style="background:#d3d0c8;color:#3a3a3a">Spring Style Refresh</div>
+        <div class="htitle">스프링 스타일 리프레시</div>
+        <div class="hsub">무드 체인지, 스타일 업데이트<br>최대 78% 할인</div>
+        <div class="hcta">자세히 보기</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 1</span></div>
+        <div class="slot-title">무드 리프레시</div>
+        <div class="slot-desc">무드별 브랜드 텍스트 나열<br>→ 고객이 스스로 찾아야 함</div>
+        <div class="cards-2">
+          <div class="mini-card"><div class="mc-title">미니멀</div><div class="mc-sub">셀린느, 더로우, 르메르</div></div>
+          <div class="mini-card"><div class="mc-title">클래식</div><div class="mc-sub">루이비통, 구찌, 버버리</div></div>
+          <div class="mini-card"><div class="mc-title">데일리</div><div class="mc-sub">생로랑, 보테가, 토즈</div></div>
+          <div class="mini-card"><div class="mc-title">스트릿</div><div class="mc-sub">아미, 마르지엘라</div></div>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 2</span></div>
+        <div class="slot-title">스프링 컬러 리프레시</div>
+        <div class="slot-desc">색상별 상품 — 기준이 색상뿐</div>
+        <div class="chips"><span class="chip on">화이트</span><span class="chip">베이지</span><span class="chip">민트</span><span class="chip">핑크</span></div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 3</span></div>
+        <div class="slot-title">포인트 스타일업</div>
+        <div class="slot-desc">카테고리 나열 — 개인화 없음</div>
+        <div class="chips"><span class="chip">스카프</span><span class="chip">주얼리</span><span class="chip">모자</span><span class="chip">벨트</span></div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 4</span></div>
+        <div class="slot-title">가격대별 추천</div>
+        <div class="slot-muted">내용 미정 — 기획 논리 없음</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 제안 -->
+  <div>
+    <span class="col-label lbl-s">제안안 — 취향 진단 × 데이터 발견</span>
+    <div class="phone">
+      <div class="phone-bar"><div class="dot"></div><div class="dot"></div><span class="url-text">mustit.co.kr</span></div>
+      <div class="hero" style="background:#d4f0e8">
+        <div class="htag" style="background:#9fe1cb;color:#054030">Spring Style Refresh</div>
+        <div class="htitle">올 봄, 내 스타일은<br>무엇인가요?</div>
+        <div class="hsub">머스트잇 MD가 고른 봄 무드 4가지<br>내 취향에 맞는 아이템을 찾아드릴게요</div>
+        <div class="hcta">내 무드 찾기</div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 1</span><span class="badge b-core">핵심 기획</span><span class="badge b-data">행동 데이터</span></div>
+        <div class="slot-title">내 봄 무드는 어떤 스타일인가요?</div>
+        <div class="slot-desc">
+          무드 4가지 중 선택 → 해당 무드의 <b>찜 급상승 아이템</b>으로 바로 연결<br>
+          단순 브랜드 나열이 아닌, "지금 이 무드에서 많이 담기는 것" 제시<br>
+          → 머스트잇 실데이터가 큐레이션 근거가 됨
+        </div>
+        <div class="cards-2">
+          <div class="mini-card" style="border-color:#5dcaa5">
+            <div class="mc-title">미니멀 무드</div>
+            <div class="mc-sub">셀린느 · 더로우 · 르메르</div>
+            <div class="mc-pill" style="background:#d4f0e8;color:#0a5940">찜 +38% ↑</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-title">클래식 무드</div>
+            <div class="mc-sub">루이비통 · 구찌 · 버버리</div>
+            <div class="mc-pill" style="background:#f0f4ff;color:#1a4a9e">찜 +21% ↑</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-title">데일리 무드</div>
+            <div class="mc-sub">생로랑 · 보테가 · 토즈</div>
+            <div class="mc-pill" style="background:#fde8c4;color:#7a3d00">찜 +29% ↑</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-title">스트릿 무드</div>
+            <div class="mc-sub">아미 · 마르지엘라</div>
+            <div class="mc-pill" style="background:#fce4ee;color:#8c1d40">찜 +17% ↑</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 2</span><span class="badge b-new">신설</span><span class="badge b-md">MD 신뢰</span></div>
+        <div class="slot-title">MD가 지금 사고 싶은 봄 아이템</div>
+        <div class="slot-desc">
+          MD 개인 픽 형식 — "왜 골랐는지" 한 줄 코멘트 포함<br>
+          타 플랫폼 대비 머스트잇만 할 수 있는 전문가 보증 구좌<br>
+          → 결정 불안이 높은 럭셔리 고객에게 가장 강력한 신뢰 신호
+        </div>
+        <div class="signal-box">
+          <strong>윤효은 MD 픽</strong> — "올 봄은 미니멀 쪽으로 무게가 이동하고 있어요.<br>
+          르메르 린넨 자켓은 지금 담아두면 여름까지 두고두고 쓸 수 있습니다."<br>
+          <span style="color:#bbb;font-size:9px;margin-top:2px;display:block">→ 상품 3개 연결 · 한정 재고 표시</span>
+        </div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 3</span><span class="badge b-move">포인트 앞으로</span></div>
+        <div class="slot-title">지갑 먼저 열리는 봄 — 포인트 아이템</div>
+        <div class="slot-desc">
+          전환 저항이 낮은 카테고리를 먼저 노출 → 첫 구매 유도<br>
+          구매 후 무드 상품으로 자연 확장되는 설계
+        </div>
+        <div class="chips"><span class="chip on">스카프</span><span class="chip">선글라스</span><span class="chip">미니백</span><span class="chip">주얼리</span><span class="chip">모자</span></div>
+        <div class="items-3">
+          <div class="item"><div class="thumb"></div><div class="iname">실크 스카프</div><div class="iprice">89,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">선글라스</div><div class="iprice">298,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">미니백</div><div class="iprice">440,000</div></div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 4</span><span class="badge b-new">신설</span></div>
+        <div class="slot-title">출근룩 리프레시 — 직장인 봄</div>
+        <div class="slot-desc">
+          가장 실질적인 구매 동기 — "월요일에 뭐 입지?"<br>
+          재킷·슬랙스·로퍼·숄더백 조합으로 완성형 제안
+        </div>
+        <div class="chips"><span class="chip">재킷</span><span class="chip">슬랙스</span><span class="chip">로퍼</span><span class="chip">숄더백</span></div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 5</span><span class="badge b-data">데이터 기반</span></div>
+        <div class="slot-title">지금 우리 고객이 가장 많이 보는 아이템</div>
+        <div class="slot-desc">
+          "봄 베스트"가 아닌 <b>실시간 열람 데이터 기반</b> 추천<br>
+          머스트잇 트래픽 신호를 직접 큐레이션 근거로 활용<br>
+          "지금 N명이 보고 있어요" 라이브 수치 노출 가능
+        </div>
+        <div class="items-3">
+          <div class="item"><div class="thumb"></div><div class="iname">르메르 자켓</div><div class="iprice">1,280,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">토즈 로퍼</div><div class="iprice">680,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">셀린느 미니백</div><div class="iprice">1,950,000</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="insight">
+  <div class="insight-head">머스트잇만의 기획 논리 — 스프링 스타일 리프레시</div>
+  <div class="irow"><b>찜·열람 데이터를 큐레이션 근거로 전면화</b> — "미니멀 무드 찜 +38%" 같은 실데이터를 구좌에 직접 노출. 타 플랫폼이 따라할 수 없는 머스트잇만의 신호</div>
+  <div class="irow"><b>MD 개인 픽 구좌 신설</b> — 담당 MD가 "왜 고른지" 한 줄 코멘트와 함께 상품 제시. 럭셔리 고객의 결정 불안을 전문가 신뢰로 해소하는 구조</div>
+  <div class="irow"><b>무드 → 포인트 아이템 → 출근룩 → 실시간 데이터</b> 흐름 — 탐색 의도(무드)에서 시작해 낮은 단가(포인트)로 첫 전환 유도 후 실용(출근룩)으로 확장</div>
+  <div class="irow"><b>기획전 종료 후에도 설계가 작동</b> — 데이터 기반 구좌는 상품이 계속 업데이트되므로 운영 기간 내내 "살아있는 기획전" 유지 가능</div>
+</div>
+</div>
+
+<!-- ========== PICNIC ========== -->
+<div id="picnic" class="page">
+
+<div class="logic-box">
+  <div class="logic-kv">
+    "나들이 가는데 뭐 입지?"<br>
+    → 머스트잇은 상황별 완성형 코디를 실제 구매 데이터로 제안할 수 있다
+  </div>
+  <div class="logic-why">
+    피크닉 기획의 진짜 문제는 "아이템이 뭔지 모르는 게 아니라, 어떻게 조합하는지 모른다"는 점입니다.<br>
+    머스트잇은 셀러 단위 재고 흐름, 함께 구매된 아이템 데이터, 골프·러닝·아웃도어 전문 셀러 네트워크를 갖고 있습니다.<br>
+    기획의 핵심은 <b>상황 공감 → 완성형 코디 제안 → 활동별 전문 기어 → 나만의 조합</b> 흐름입니다.
+  </div>
+  <div class="logic-assets">
+    <span class="asset-chip" style="background:#fef8f0;color:#7a3d00;border-color:#fac775">함께 구매 패턴 데이터</span>
+    <span class="asset-chip" style="background:#f0f4ff;color:#1a4a9e;border-color:#a8bef5">활동별 전문 셀러 네트워크</span>
+    <span class="asset-chip" style="background:#faf4fe;color:#5a0a8c;border-color:#d9a8f5">MD 스타일링 안목</span>
+    <span class="asset-chip" style="background:#f2f9f6;color:#0a5940;border-color:#9fe1cb">판매 급상승 시그널</span>
+  </div>
+</div>
+
+<div class="section-title">기존안 vs 제안안 — 구좌 비교</div>
+<div class="compare">
+
+  <div>
+    <span class="col-label lbl-before">기존안 — 카테고리 병렬</span>
+    <div class="phone">
+      <div class="phone-bar"><div class="dot"></div><div class="dot"></div><span class="url-text">mustit.co.kr</span></div>
+      <div class="hero" style="background:#faeeda">
+        <div class="htag" style="background:#fac775;color:#633806">Picnic Outfit Sale</div>
+        <div class="htitle">Picnic Outfit Sale</div>
+        <div class="hsub">햇살 좋은 날, 아웃핏 제안<br>최대 80% 할인</div>
+        <div class="hcta">자세히 보기</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 1</span></div>
+        <div class="slot-title">피크닉 필수템</div>
+        <div class="slot-desc">카테고리 나열 — 조합 방법 없음</div>
+        <div class="chips"><span class="chip">선글라스</span><span class="chip">미니백</span><span class="chip">스니커즈</span><span class="chip">가디건</span></div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 2</span></div>
+        <div class="slot-title">테마별 아웃웨어</div>
+        <div class="slot-desc">골프·러닝·아웃도어 — 아이템만 제시</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 3</span></div>
+        <div class="slot-title">피크닉 룩 가이드</div>
+        <div class="slot-desc">상황별 코디 — 뒤에 위치해 도달률 낮음</div>
+        <div class="occ-row"><span class="occ on">놀이공원</span><span class="occ">한강</span><span class="occ">브런치</span><span class="occ">야경</span></div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 4</span></div>
+        <div class="slot-title">인기 기획전 링크</div>
+        <div class="slot-desc">구좌 2와 목적 중복 — 따로 분리</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 5</span></div>
+        <div class="slot-title">베스트 추천 상품</div>
+        <div class="slot-desc">시즌 맥락 없는 일반 베스트</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <span class="col-label lbl-p">제안안 — 상황 공감 × 완성형 제안</span>
+    <div class="phone">
+      <div class="phone-bar"><div class="dot"></div><div class="dot"></div><span class="url-text">mustit.co.kr</span></div>
+      <div class="hero" style="background:#ef9f27">
+        <div class="htag" style="background:#faeeda;color:#7a3d00">Picnic Outfit Sale</div>
+        <div class="htitle" style="color:#1a1a1a">나들이도,<br>럭셔리하게</div>
+        <div class="hsub" style="color:#3d2000">어디 가는지 알려주세요 — 코디를 완성해 드릴게요</div>
+        <div class="hcta" style="background:#fff;border-color:#fff">어디 가세요?</div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 1</span><span class="badge b-core">핵심 기획</span><span class="badge b-data">구매 패턴</span></div>
+        <div class="slot-title">오늘 어디 가세요? — 상황별 완성형 코디</div>
+        <div class="slot-desc">
+          상황 탭 선택 → <b>함께 구매된 조합 데이터 기반</b> 코디 제시<br>
+          "이 상황에서 실제로 같이 산 아이템들"이 큐레이션 근거<br>
+          타 플랫폼은 스타일리스트 제안, 머스트잇은 실구매 데이터 제안
+        </div>
+        <div class="occ-row"><span class="occ on">한강 피크닉</span><span class="occ">브런치</span><span class="occ">놀이공원</span><span class="occ">야경 드라이브</span></div>
+        <div class="signal-box">
+          <strong>한강 피크닉 실구매 조합</strong><br>
+          니트 가디건 + 라탄백 + 플랫슈즈 + 스카프<br>
+          <span style="color:#bbb;font-size:9px">→ 이 조합으로 함께 구매한 고객 N명</span>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 2</span><span class="badge b-new">신설</span><span class="badge b-md">MD 스타일링</span></div>
+        <div class="slot-title">이건 꼭 있어야 해요 — MD 피크닉 필수 픽</div>
+        <div class="slot-desc">
+          단순 카테고리 나열이 아닌 MD가 "왜 이게 필요한지" 이유와 함께 제시<br>
+          "선글라스 없으면 한강 못 가요" 같은 실용적 후킹<br>
+          → 구매 결정 근거를 고객 스스로 찾는 게 아니라 MD가 제공
+        </div>
+        <div class="chips"><span class="chip on">선글라스</span><span class="chip">라탄백</span><span class="chip">스카프</span><span class="chip">플랫슈즈</span><span class="chip">가디건</span></div>
+        <div class="items-3">
+          <div class="item"><div class="thumb"></div><div class="iname">선글라스</div><div class="iprice">298,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">라탄백</div><div class="iprice">340,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">스카프</div><div class="iprice">120,000</div></div>
+        </div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 3</span><span class="badge b-infra">셀러 네트워크</span></div>
+        <div class="slot-title">활동을 업그레이드하는 전문 기어</div>
+        <div class="slot-desc">
+          머스트잇이 보유한 <b>골프·러닝·아웃도어 전문 셀러</b> 직접 연결<br>
+          "지포어 골프백 + 말본 캡 조합" 처럼 브랜드 믹스 제안<br>
+          기획전 바로가기 내장 — 셀러 트래픽 연결 강화
+        </div>
+        <div class="chips"><span class="chip on">골프</span><span class="chip">러닝</span><span class="chip">아웃도어</span></div>
+        <div class="signal-box">
+          <strong>골프 라운딩 추천 조합</strong><br>
+          지포어 캡 + 말본 폴로 + 살로몬 스니커즈<br>
+          <span style="color:#aaa;font-size:9px">골프 기획전 바로가기 ></span>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 4</span><span class="badge b-data">판매 시그널</span></div>
+        <div class="slot-title">지금 나들이 나간 사람들이 담은 것</div>
+        <div class="slot-desc">
+          "급상승 인기 아이템"을 <b>시즌 맥락과 연결</b><br>
+          "최근 2주 나들이 관련 카테고리 판매 상위" 기준으로 필터<br>
+          사회적 증거 + urgency 동시 작동
+        </div>
+        <div class="items-3">
+          <div class="item"><div class="thumb"></div><div class="iname">레이밴 선글라스</div><div class="iprice">348,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">뉴발란스 스니커즈</div><div class="iprice">189,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">미니 크로스백</div><div class="iprice">520,000</div></div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 5</span></div>
+        <div class="slot-title">카테고리 베스트</div>
+        <div class="slot-desc">피크닉 맥락 상품 우선 필터 적용</div>
+        <div class="chips"><span class="chip">의류</span><span class="chip">슈즈</span><span class="chip">가방</span><span class="chip">ACC</span><span class="chip">키즈</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="insight">
+  <div class="insight-head">머스트잇만의 기획 논리 — 피크닉 아웃핏 세일</div>
+  <div class="irow"><b>함께 구매된 조합 데이터를 코디 근거로</b> — 스타일리스트 제안이 아니라 "실제로 같이 산 조합"을 보여주는 것. 이건 머스트잇 거래 데이터가 있어야만 가능한 기획</div>
+  <div class="irow"><b>MD 픽에 이유를 붙임</b> — "선글라스 없으면 한강 못 가요" 수준의 실용적 후킹. 단순 상품 노출이 아니라 구매 결정의 근거를 MD가 제공하는 구조</div>
+  <div class="irow"><b>셀러 네트워크를 기획전 논리에 직접 연결</b> — 골프·러닝·아웃도어 전문 셀러를 활동별로 묶어 노출. 브랜드 믹스 제안으로 단가와 객단가 모두 상승 가능</div>
+  <div class="irow"><b>급상승 데이터를 피크닉 맥락으로 필터</b> — 일반 급상승이 아니라 "나들이 관련 카테고리 한정"으로 컨텍스트를 좁혀 정확도를 높임</div>
+</div>
+</div>
+
+<!-- ========== GIFT ========== -->
+<div id="gift" class="page">
+
+<div class="logic-box">
+  <div class="logic-kv">
+    "뭘 선물해야 할지 모르겠다 — 실패하고 싶지 않다"<br>
+    → 머스트잇은 받는 사람 타입 × 예산 × 포장 적합성을 조합해 정확한 선물을 제안할 수 있다
+  </div>
+  <div class="logic-why">
+    선물 구매에서 고객의 가장 큰 불안은 "선택 실패"입니다.<br>
+    머스트잇은 이걸 해소할 수 있는 고유한 자산을 갖고 있습니다 —<br>
+    MD 큐레이션 신뢰 + 브랜드 정품 보증 + 오구오출 배송 인프라 + 포장 옵션 데이터<br>
+    기획의 핵심은 <b>수령자 특정 → 예산 설정 → 전문가 보증 → 시간 해결</b> 흐름입니다.
+  </div>
+  <div class="logic-assets">
+    <span class="asset-chip" style="background:#faf4fe;color:#5a0a8c;border-color:#d9a8f5">MD 큐레이션 신뢰</span>
+    <span class="asset-chip" style="background:#f2f9f6;color:#0a5940;border-color:#9fe1cb">정품 보증 신뢰</span>
+    <span class="asset-chip" style="background:#f2e8fb;color:#5a0a8c;border-color:#d9a8f5">오구오출 배송 인프라</span>
+    <span class="asset-chip" style="background:#fef8f0;color:#7a3d00;border-color:#fac775">위시리스트·찜 데이터</span>
+    <span class="asset-chip" style="background:#fce4ee;color:#8c1d40;border-color:#ed93b1">포장 옵션 셀러 정보</span>
+  </div>
+</div>
+
+<div class="section-title">기존안 vs 제안안 — 구좌 비교</div>
+<div class="compare">
+
+  <div>
+    <span class="col-label lbl-before">기존안 — 상품 큐레이션 나열</span>
+    <div class="phone">
+      <div class="phone-bar"><div class="dot"></div><div class="dot"></div><span class="url-text">mustit.co.kr</span></div>
+      <div class="hero" style="background:#fbeaf0">
+        <div class="htag" style="background:#f4c0d1;color:#6b1535">5월 GIFT DAYS</div>
+        <div class="htitle">5월 GIFT DAYS</div>
+        <div class="hsub">소중한 사람에게 전하는<br>특별한 선물 · 최대 82% 할인</div>
+        <div class="hcta">자세히 보기</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 1</span></div>
+        <div class="slot-title">기념일 선물 추천</div>
+        <div class="slot-desc">4개 탭 + MD TOP10이 같은 구좌에 혼재</div>
+        <div class="chips"><span class="chip">어린이날</span><span class="chip">어버이날</span><span class="chip">성년의날</span><span class="chip">나에게</span></div>
+        <div style="margin-top:8px;font-size:10px;color:#bbb;font-style:italic">▸ MD 추천 TOP10 (구좌1 내부 삽입)</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 2</span></div>
+        <div class="slot-title">위시 리스트 TOP 50</div>
+        <div class="slot-desc">선물 맥락 없는 인기 아이템 나열</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 3</span></div>
+        <div class="slot-title">빠른배송 선물</div>
+        <div class="slot-desc">urgency 활용 — 하지만 너무 후반에 위치</div>
+      </div>
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 5</span></div>
+        <div class="slot-title">가격대별 선물 추천</div>
+        <div class="slot-desc">6구간 — 각 구간 기획 논리 없음</div>
+        <div class="bar-row">
+          <div class="bar"><span class="br-left">10만원 이하</span><span class="br-right">—</span></div>
+          <div class="bar"><span class="br-left">10 ~ 30만원</span><span class="br-right">—</span></div>
+          <div class="bar"><span class="br-left">200 ~ 500만원</span><span class="br-right">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <span class="col-label lbl-g">제안안 — 선물 결정 퍼널 × 머스트잇 자산</span>
+    <div class="phone">
+      <div class="phone-bar"><div class="dot"></div><div class="dot"></div><span class="url-text">mustit.co.kr</span></div>
+      <div class="hero" style="background:#fbeaf0">
+        <div class="htag" style="background:#f4c0d1;color:#6b1535">5월 GIFT DAYS</div>
+        <div class="htitle">선물도,<br>머스트잇답게</div>
+        <div class="hsub">정품 보증 · 브랜드 박스 포장 · 오늘 주문 내일 도착<br>선물 실패 없는 이유가 있습니다</div>
+        <div class="hcta">누구에게 드릴 건가요?</div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 1</span><span class="badge b-core">핵심 기획</span></div>
+        <div class="slot-title">누구에게 드릴 선물인가요?</div>
+        <div class="slot-desc">
+          수령자 선택 → D-day urgency + 맞춤 상품 연결<br>
+          각 기념일마다 <b>다른 소구 포인트</b> — 어린이날은 키즈/테크, 어버이날은 실용성, 성년의날은 감성
+        </div>
+        <div class="gtabs">
+          <div class="gtab on">어린이날<br><b style="color:#8c1d40;font-size:10px">D-18</b></div>
+          <div class="gtab">어버이날<br><span style="color:#bbb;font-size:9px">D-21</span></div>
+          <div class="gtab">성년의날<br><span style="color:#bbb;font-size:9px">D-32</span></div>
+          <div class="gtab">나에게</div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 2</span><span class="badge b-move">앞으로 + 단순화</span></div>
+        <div class="slot-title">예산별 선물 — 얼마를 생각하세요?</div>
+        <div class="slot-desc">
+          6구간 → 4구간으로 단순화 + 각 구간별 <b>"이런 사람에게 맞아요"</b> 설명 추가<br>
+          예산 선택이 곧 수령자 이해와 연결되는 구조
+        </div>
+        <div class="bar-row">
+          <div class="bar"><span class="br-left">10만원 이하</span><span class="br-right">센스있는 첫 선물</span></div>
+          <div class="bar"><span class="br-left">10 ~ 30만원</span><span class="br-right">주얼리 · 미니백 · 스카프</span></div>
+          <div class="bar"><span class="br-left">30 ~ 100만원</span><span class="br-right">토트백 · 숄더백 · 슈즈</span></div>
+          <div class="bar"><span class="br-left">100만원 이상</span><span class="br-right">명품 가방 · 하이엔드</span></div>
+        </div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 3</span><span class="badge b-new">독립 구좌</span><span class="badge b-md">MD 신뢰</span><span class="badge b-infra">정품+포장 보증</span></div>
+        <div class="slot-title">선물 실패 없는 MD 추천 TOP 10</div>
+        <div class="slot-desc">
+          기존 구좌1에 묻혔던 항목을 독립 — <b>3가지 보증</b>을 전면에 붙임<br>
+          ① MD 큐레이션 ② 정품 보증 ③ 브랜드 박스 포장 가능<br>
+          → 머스트잇에서만 가능한 "선물 안심 삼각형"
+        </div>
+        <div class="signal-box">
+          <strong>선물 안심 삼각형</strong><br>
+          MD가 골랐어요 + 정품 보증 + 브랜드 박스 포장 가능<br>
+          <span style="color:#bbb;font-size:9px">비닐 포장 상품은 제외, 박스 포장 가능 셀러만 선별</span>
+        </div>
+        <div class="items-3">
+          <div class="item"><div class="thumb"></div><div class="iname">실크 스카프</div><div class="iprice">180,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">카드지갑</div><div class="iprice">240,000</div></div>
+          <div class="item"><div class="thumb"></div><div class="iname">미니 크로스백</div><div class="iprice">580,000</div></div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 4</span><span class="badge b-data">위시 데이터</span></div>
+        <div class="slot-title">받는 사람이 이미 찜해둔 아이템</div>
+        <div class="slot-desc">
+          위시리스트 데이터를 <b>선물 맥락으로 재프레이밍</b><br>
+          "갖고 싶어하는 걸 선물하면 실패 없어요" — 사회적 증거로 결정 불안 해소<br>
+          찜 수 상위 아이템을 선물 적합성 기준으로 필터
+        </div>
+      </div>
+
+      <div class="slot hl">
+        <div class="slot-meta"><span class="slot-num">구좌 5</span><span class="badge b-infra">오구오출</span></div>
+        <div class="slot-title">내일도 됩니다 — 오늘 주문 내일 도착</div>
+        <div class="slot-desc">
+          머스트잇 오구오출 인프라를 <b>선물 긴급 구매 상황에 직접 연결</b><br>
+          "D-day 이틀 전도 괜찮아요" 포지셔닝<br>
+          타 플랫폼이 따라오기 어려운 배송 인프라를 기획 전면에 활용
+        </div>
+        <div class="signal-box">
+          <strong>오늘 주문 → 내일 도착 가능 상품</strong><br>
+          어버이날 D-2까지 주문하면 당일 배송<br>
+          <span style="color:#bbb;font-size:9px">오구오출 가능 셀러 상품만 노출</span>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="slot-meta"><span class="slot-num">구좌 6</span><span class="badge b-new">독립 구좌</span></div>
+        <div class="slot-title">나에게도 선물 — self gift</div>
+        <div class="slot-desc">
+          선물 구매 고객이 자기 구매로 전환되는 자연스러운 진입점<br>
+          "오늘은 내가 주인공이어도 괜찮아요" 소구<br>
+          찜해두고 망설이던 아이템 — 위시리스트 연동 가능
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="insight">
+  <div class="insight-head">머스트잇만의 기획 논리 — 5월 GIFT DAYS</div>
+  <div class="irow"><b>"선물 안심 삼각형" 구조</b> — MD 큐레이션 + 정품 보증 + 브랜드 박스 포장 가능. 이 세 가지를 동시에 보증할 수 있는 플랫폼은 머스트잇 뿐. 선물 실패 불안을 구조적으로 해소</div>
+  <div class="irow"><b>오구오출을 선물 기획에 직접 연결</b> — "D-day 이틀 전도 됩니다"는 배송 인프라가 있어야만 할 수 있는 포지셔닝. 타 플랫폼이 쉽게 따라올 수 없는 USP</div>
+  <div class="irow"><b>위시리스트 데이터를 선물 큐레이션 근거로</b> — "받는 사람이 이미 찜해둔 것"이라는 프레이밍. 고객 데이터를 비개인화 형태로 큐레이션에 활용</div>
+  <div class="irow"><b>기념일별 다른 소구 포인트</b> — 어린이날(키즈·테크), 어버이날(실용성·브랜드), 성년의날(감성·첫 럭셔리). 하나의 탭 구조지만 뒤에서 완전히 다른 기획으로 작동</div>
+  <div class="irow"><b>self gift 구좌 독립</b> — 선물 구매로 들어온 고객이 자기 구매로 확장. GMV 관점에서 1회 방문당 구매 수를 높이는 설계</div>
+</div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.top-tab').forEach(t => t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+}
+</script>
+</body>
+</html>
